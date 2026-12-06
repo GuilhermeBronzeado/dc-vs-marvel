@@ -4,10 +4,6 @@ Usadas pelos notebooks:
 - notebooks/igdb_testes_analise.ipynb (testes e análise da pontuação)
 - notebooks/igdb_coleta_final.ipynb (coleta definitiva e montagem dos CSVs)
 
-Como importar a partir de um notebook dentro de notebooks/:
-    import sys
-    sys.path.append("..")
-    from src.igdb_funcoes import autenticar_igdb, coletar_registros
 """
 
 import os
