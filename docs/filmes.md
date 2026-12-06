@@ -63,7 +63,7 @@ Só **filmes lançados nos cinemas**, live-action ou animação, de qualquer ano
 
 ### 5.2 Exclusões de escopo
 
-| Filme / grupo | Universo | Motivo |
+| Filme / grupo | Universo | Motivo | 
 |---|---|---|
 | Selos **Vertigo, WildStorm, Paradox Press e Mad** | DC | Selos secundários (ver abaixo) |
 | Constantine (2005) | DC | Selo Vertigo |
