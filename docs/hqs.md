@@ -100,21 +100,15 @@ Essa métrica complementa a quantidade de registros: uma editora pode aparecer m
 
 A comparação deve considerar também que o tamanho dos rankings varia ao longo dos anos, o que exige cautela na interpretação das posições médias.
 
-### 5.3. Como evoluiu a diferença de desempenho entre Marvel e DC ao longo dos anos?
+### 5.3. Como evoluiu a diferença relativa entre Marvel e DC ao longo dos anos?
 
-Para comparar o desempenho relativo das editoras ao longo dos anos, foi utilizado o z-score sobre a quantidade anual de registros nos rankings de HQs. Essa padronização permite observar o quanto cada editora se destacou em relação à sua própria média histórica, utilizando uma escala expressa em desvios padrão.
+Para comparar a distância relativa entre as editoras, foi aplicado o z-score à quantidade anual de registros, utilizando uma média e um desvio padrão comuns às duas editoras. Dessa forma, Marvel e DC foram avaliadas na mesma escala dentro do mercado de HQs.
 
-A diferença foi calculada subtraindo o z-score da DC do z-score da Marvel em cada ano. Dessa forma, valores positivos indicam maior destaque relativo da Marvel, enquanto valores negativos indicam maior destaque relativo da DC.
+Em seguida, foi calculada, para cada ano, a diferença absoluta entre os z-scores das editoras. O uso do valor absoluto permite medir a distância entre elas sem que diferenças favoráveis à Marvel e à DC se anulem.
 
-A diferença média entre as editoras foi de aproximadamente **0,00 desvio padrão**. Esse resultado ocorre porque as diferenças positivas e negativas se compensam no cálculo da média, não significando que os desempenhos foram iguais.
+A diferença relativa média foi de aproximadamente **0,97 desvio padrão**. O maior afastamento ocorreu em **2019**, com **3,17 desvios padrão**, enquanto o menor foi registrado em **2014**, com apenas **0,10 desvio padrão**.
 
-Ao analisar os anos individualmente, a Marvel apresentou maior destaque relativo em **13 anos**, enquanto a DC apresentou maior destaque relativo em **10 anos**. Não houve anos de empate.
-
-A maior diferença a favor da Marvel ocorreu em **2016**, com **1,56 desvio padrão**. Já a maior diferença a favor da DC ocorreu em **2000**, com **-1,55 desvio padrão**.
-
-Para avaliar a distância entre as editoras sem que as diferenças positivas e negativas se anulem, também foi calculada a média das diferenças absolutas entre os z-scores. Esse indicador representa a distância relativa média entre Marvel e DC ao longo do período, independentemente de qual editora apresentou maior destaque em cada ano.
-
-Assim, a diferença absoluta média permite comparar a distância entre as editoras no mercado de HQs com as observadas nos mercados de filmes e jogos.
+Os resultados mostram que a distância entre as editoras foi maior no início do período analisado, diminuiu gradualmente nos anos seguintes e voltou a crescer em 2018 e 2019. Essa medida será utilizada na comparação com os resultados de filmes e jogos para identificar em qual mercado houve maior diferença relativa entre Marvel e DC.
 
 ### 5.4. Quais são as maiores franquias de cada editora?
 
@@ -136,7 +130,7 @@ A análise dos rankings mensais de HQs entre 1997 e 2019 mostrou que:
 - A posição média complementa a comparação de presença, pois permite avaliar as colocações alcançadas pelas HQs de cada editora.
 - A Marvel apresentou seu maior crescimento em 2019, enquanto a DC teve seu maior crescimento em 2003.
 - As maiores quedas também ocorreram em anos diferentes: 2012 para a Marvel e 2001 para a DC.
-- Na comparação dos desempenhos relativos anuais por z-score, a Marvel apresentou maior destaque em 13 anos, enquanto a DC apresentou maior destaque em 10 anos.
+- Na comparação das diferenças relativas anuais por z-score, a distância média entre as editoras foi de aproximadamente 0,97 desvio padrão. O maior afastamento ocorreu em 2019, com 3,17 desvios padrão, enquanto o menor foi registrado em 2014, com 0,10 desvio padrão
 - Entre as franquias classificadas, X-Men, Spider-Man e Wolverine se destacam na Marvel, enquanto Batman e Superman estão entre as principais franquias da DC.
 
 Assim, considerando a quantidade de registros, a DC apresentou maior presença acumulada nos rankings de HQs. A análise da posição média e das principais franquias acrescenta outras perspectivas à comparação, permitindo observar não apenas a frequência de aparição, mas também o posicionamento e a concentração dos registros.
