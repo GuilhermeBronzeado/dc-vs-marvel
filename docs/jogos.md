@@ -10,15 +10,18 @@ Esta é a parte de **jogos** do projeto *DC vs Marvel*. Ela cobre a coleta e a p
 
 O arquivo final, `data/processed/jogos_dc_marvel.csv`, reúne **292 jogos**: **175 da Marvel e 117 da DC**, com lançamentos entre 1979 e 2027 (alguns já anunciados e ainda não lançados). Cada linha é um jogo, com título, ano, plataformas, publicadora e universo.
 
-**Esta base é uma referência.** Ela serve de lista base para buscar informações em outras fontes (principalmente IGDB, VGChartz e rawg.io). Esses bancos de dados não têm uma busca que permita filtrar só os jogos relevantes para o projeto, então a lista da Wikipedia indica quais jogos procurar.
+**Esta base é uma referência.** Ela serve de lista base para buscar informações na API da IGDB. Esses bancos de dados não têm uma busca que permita filtrar só os jogos relevantes para o projeto, então a lista da Wikipedia indica quais jogos procurar.
 
 ## 2. Processo de coleta
 
 **Fontes:**
 - Marvel: [Marvel Games](https://pt.wikipedia.org/wiki/Marvel_Games) (Wikipedia em português)
 - DC: [List of video games based on DC Comics](https://en.wikipedia.org/wiki/List_of_video_games_based_on_DC_Comics) (Wikipedia em inglês)
+- API da IGDB (https://www.igdb.com), consultada com autenticação da Twitch.
 
-**Data da coleta:** 03/11/2026.
+**Data da coleta:** 03/11/2026 e 06/12/2026 (coleta dos dados do IGDB)
+
+### Em relação à coleta da wikipedia:
 
 A coleta foi feita por web scraping no notebook `01_coleta_jogos.ipynb`:
 
@@ -28,7 +31,18 @@ A coleta foi feita por web scraping no notebook `01_coleta_jogos.ipynb`:
 
 Cada página tem uma tabela por década. O script percorre todas as tabelas, registra de qual seção cada linha veio (`secao_wikipedia`) e gera **um CSV bruto por página**: `wikipedia_jogos_marvel.csv` e `wikipedia_jogos_dc.csv`.
 
+### Em relação à coleta do IGDB:
+
+A coleta foi feita pela API do IGDB
+
+- `requests` requisita as buscas à API;
+- `pandas` monta os data frames e csvs;
+- `dotenv` e `os` impede a divulgação do secret do cliente da twitch.
+- `time` para dar um tempo entre as requisições.
+
 ## 3. Limpeza
+
+### Em relação à coleta da wikipedia:
 
 Feita no `02_limpeza_jogos.ipynb`:
 
@@ -42,7 +56,14 @@ Feita no `02_limpeza_jogos.ipynb`:
 
 Os CSVs brutos foram mantidos em `data/raw/` porque têm informações que não entraram na base final e podem ser úteis na análise (ex.: a coluna *Propriedades* da página da Marvel).
 
+### Em relação à coleta do IGDB:
+
+1. Apenas filtra jogos com pontuação igual ou menor a 3 e os separa da lista principal.
+2. Apenas 19 jogos foram separados, 12 deles com buscas inconclusivas.
+
 ## 4. Dicionário de dados
+
+### Em relação à coleta da wikipedia:
 
 Arquivo: `data/processed/jogos_dc_marvel.csv`
 
@@ -58,13 +79,38 @@ Arquivo: `data/processed/jogos_dc_marvel.csv`
 | `url_fonte` | texto | Endereço da página da Wikipedia de origem | `https://en.wikipedia.org/...` |
 | `data_coleta` | texto (AAAA-MM-DD) | Dia em que a página foi baixada | `2026-11-03` |
 
+### Em relação à coleta do IGDB:
+
+Arquivo: `data/processed/coleta_jogos_igdb.csv`
+
+Cada linha corresponde a **um jogo da lista-mestra** (`jogos_dc_marvel.csv`), pareado com o registro mais provável da IGDB.
+
+| Coluna | Descrição | Observações |
+|---|---|---|
+| `titulo_lista` | Título do jogo como aparece na lista-mestra (Wikipédia) | Usado na busca na IGDB |
+| `ano_lista` | Ano de lançamento na lista-mestra | Inteiro; pode estar vazio |
+| `universo` | Universo do jogo: DC ou Marvel | Definido pela página de origem na Wikipédia |
+| `plataformas_lista` | Plataformas segundo a lista-mestra | Texto livre; pode haver várias separadas por vírgula |
+| `publicadoras_lista` | Publicadoras segundo a lista-mestra | Texto livre; pode haver várias |
+| `igdb_id` | Identificador único do jogo na IGDB | Inteiro; chave para ligar os dados à IGDB |
+| `igdb_nome` | Nome do jogo registrado na IGDB | Pode diferir de `titulo_lista` (subtítulos, pontuação) |
+| `igdb_tipo` | Tipo do registro na IGDB (`game_type`) | Valores aceitos: 0 = jogo principal, 8 = remake, 9 = remaster. DLCs, expansões e bundles foram descartados |
+| `igdb_ano` | Ano da primeira data de lançamento na IGDB | Inteiro; pode divergir de `ano_lista` em até 1 ano (critério de pareamento) |
+| `igdb_plataformas` | Plataformas em que o jogo foi lançado, segundo a IGDB | Nomes separados por vírgula |
+| `igdb_franquias` | Franquias às quais o jogo pertence na IGDB | Nomes separados por vírgula; vazio quando a IGDB não informa |
+| `igdb_empresas` | Empresas envolvidas (desenvolvedoras e publicadoras) | Nomes separados por vírgula; a coluna não distingue o papel de cada empresa |
+| `igdb_url` | Página do jogo na IGDB | Serve para conferir o pareamento manualmente |
+| `data_coleta_igdb` | Data em que a consulta à API foi feita | Formato AAAA-MM-DD |
+
+
 ## 5. Limitações
 
 1. **Critérios diferentes entre as páginas.** A Wikipedia é a única fonte encontrada que separa os jogos por editora, mas as duas páginas usam critérios diferentes. Por isso aparecem alguns jogos que não são do universo de super-heróis. Exemplo: *Men in Black*, que é propriedade da Marvel, está na base.
 2. **Não são todos os jogos.** As páginas listam os títulos mais relevantes de cada época e deixam de fora jogos menores.
 3. **Títulos repetidos.** Jogos diferentes podem ter o mesmo nome. Existem, por exemplo, 7 jogos chamados *Batman*, com anos, publicadoras e plataformas diferentes. Para identificar um jogo, use o título **e** o ano.
-4. **Jogos ainda não lançados.** Há 7 jogos com lançamento previsto para 2026 ou 2027, que podem não ter dados de vendas ou notas.
-5. **Ainda sem dados de vendas ou popularidade.** A base atual é só a lista de jogos. Os dados de vendas e notas vão vir das próximas etapas (IGDB, VGChartz, rawg.io).
+4. **Jogos ainda não lançados.** Há 7 jogos com lançamento previsto para 2026 ou 2027, que podem não ter dados.
+5. **Não é garantida 100% correspondência entre fontes** Essa etapa não garante que 100% dos jogos possuam sua correspondência correta no csv, devido a erros de catalogação no IGDB e algumas discordâncias entre os jogos na wikipedia e no IGDB, deixando alguns jogos para serem verificados um a um manualmente. Tais jogos ficam separados em ../data/raw/jogos_a_revisar
+
 
 ## 6. Como reproduzir
 
