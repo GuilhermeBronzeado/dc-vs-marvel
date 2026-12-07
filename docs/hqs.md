@@ -106,7 +106,7 @@ Para comparar a distância relativa entre as editoras, foi aplicado o z-score à
 
 Em seguida, foi calculada, para cada ano, a diferença absoluta entre os z-scores das editoras. O uso do valor absoluto permite medir a distância entre elas sem que diferenças favoráveis à Marvel e à DC se anulem.
 
-A diferença relativa média foi de aproximadamente **0,97 desvio padrão**. O maior afastamento ocorreu em **2019**, com **3,17 desvios padrão**, enquanto o menor foi registrado em **2014**, com apenas **0,10 desvio padrão**.
+A diferença relativa média foi de aproximadamente **0,95 desvio padrão**. O maior afastamento ocorreu em **2019**, com **3,17 desvios padrão**, enquanto o menor foi registrado em **2014**, com apenas **0,10 desvio padrão**.
 
 Os resultados mostram que a distância entre as editoras foi maior no início do período analisado, diminuiu gradualmente nos anos seguintes e voltou a crescer em 2018 e 2019. Essa medida será utilizada na comparação com os resultados de filmes e jogos para identificar em qual mercado houve maior diferença relativa entre Marvel e DC.
 
