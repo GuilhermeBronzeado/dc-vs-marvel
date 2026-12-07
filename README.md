@@ -17,7 +17,7 @@ Para responder, o grupo coletou e preparou três bases de dados, uma para cada m
 | Gabriely Medeiros Amorim | HQs |
 | Guilherme de Andrade Bronzeado | Jogos |
 | Sofia Lima | Filmes |
-| Claudio Junior | Documentação, relatório final e apresentação |
+| Claudio Junior | Documentação, relatório final e slides |
 
 ## Bases de dados
 
