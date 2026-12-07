@@ -1,12 +1,14 @@
-# DC vs Marvel: quem vende mais?
+# DC vs Marvel: presença e popularidade
 
 Projeto da disciplina **Introdução à Ciência de Dados**, UFPB, turma 2026.2.
 
 ## Objetivo
 
-> **Qual editora, Marvel ou DC, vende mais e é mais popular em cada mídia: HQs, jogos e cinema?**
+> **Qual editora, Marvel ou DC, tem mais presença e é mais popular em cada mídia: HQs, jogos e cinema?**
 
 Para responder, o grupo coletou e preparou três bases de dados, uma para cada mídia. A entrega final é uma Análise Exploratória de Dados (EDA), apresentada em sala. Este repositório documenta o **processo**: de onde vieram os dados, como foram coletados e limpos, e como reproduzir tudo.
+
+📊 **Relatório final:** [`notebooks/04_relatorio_final.ipynb`](notebooks/04_relatorio_final.ipynb) reúne as análises das três mídias, organizadas por pergunta, e a conclusão do projeto.
 
 ## Integrantes
 
@@ -15,7 +17,7 @@ Para responder, o grupo coletou e preparou três bases de dados, uma para cada m
 | Gabriely Medeiros Amorim | HQs |
 | Guilherme de Andrade Bronzeado | Jogos |
 | Sofia Lima | Filmes |
-| Claudio Junior | README e organização do repositório |
+| Claudio Junior | Documentação, relatório final e slides |
 
 ## Bases de dados
 
@@ -60,7 +62,7 @@ dc-vs-marvel/
 │       ├── coleta_jogos_igdb.csv
 │       ├── filmes_dc_marvel.csv
 │       └── filmes_por_ano.csv              # filmes por ano e universo (gerado na análise)
-├── notebooks/                          # 01_ = coleta, 02_ = limpeza, 03_ = análise
+├── notebooks/                          # 01_ = coleta, 02_ = limpeza, 03_ = análise, 04_ = relatório final
 │   ├── 01_coleta_hqs.ipynb
 │   ├── 02_limpeza_hqs.ipynb
 │   ├── 03_analise_hqs.ipynb
@@ -71,7 +73,8 @@ dc-vs-marvel/
 │   ├── 03_analise_jogos.ipynb
 │   ├── 01_coleta_filmes.ipynb
 │   ├── 02_limpeza_filmes.ipynb
-│   └── 03_analise_filmes.ipynb
+│   ├── 03_analise_filmes.ipynb
+│   └── 04_relatorio_final.ipynb            # junta as três análises e a conclusão
 ├── src/
 │   ├── coletaComics.py                 # funções auxiliares da coleta de HQs
 │   └── igdb_funcoes.py                 # funções de busca e pareamento na API da IGDB
@@ -102,8 +105,9 @@ dc-vs-marvel/
    - **HQs:** `01_coleta_hqs` → `02_limpeza_hqs` → `03_analise_hqs`
    - **Jogos:** `01_coleta_jogos` → `02_limpeza_jogos` → `01_coleta_jogos_igdb` → `03_analise_jogos`. A coleta da IGDB usa a lista limpa da Wikipedia, por isso vem depois da limpeza.
    - **Filmes:** `01_coleta_filmes` → `02_limpeza_filmes` → `03_analise_filmes`
+   - **Relatório final:** `04_relatorio_final`, depois das três bases prontas. Ele lê só os arquivos de `data/processed/`.
 
-> ⚠️ **Os notebooks `01_coleta_*` baixam os dados de novo da internet e sobrescrevem os arquivos que geram.** Como os sites mudam, os números podem sair diferentes dos deste repositório. Para reproduzir exatamente as bases e análises daqui, rode **só os notebooks `02_limpeza_*` e `03_analise_*`**.
+> ⚠️ **Os notebooks `01_coleta_*` baixam os dados de novo da internet e sobrescrevem os arquivos que geram.** Como os sites mudam, os números podem sair diferentes dos deste repositório. Para reproduzir exatamente as bases e análises daqui, rode **só os notebooks `02_limpeza_*`, `03_analise_*` e `04_relatorio_final`**.
 
 ## Links
 
