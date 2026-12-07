@@ -57,16 +57,130 @@ Arquivo: `data/processed/marvel_dc_1997_2019.csv`
 | `preco` | decimal (US$) | Preço de capa em dólares. Vazio em 22 linhas, principalmente em edições antigas | `1.95` |
 | `editora` | texto | `Marvel` ou `DC` | `Marvel` |
 
-## 5. Limitações
+## 5. Análise dos dados
 
-1. **Só o mercado direto.** Os números do ComicChron representam vendas para as *comic shops*. Ficam de fora as vendas em bancas, livrarias e no formato digital.
-2. **O tamanho do ranking varia.** A maioria dos meses tem cerca de 300 posições, mas alguns anos chegam a mais de 500. Por isso, comparar a posição de um título entre meses diferentes exige cuidado.
-3. **Preços sem correção da inflação.** Um preço de 1997 e um de 2019 estão em dólares nominais.
-4. **Período fixo.** Os dados param em 2019 por causa da mudança de formato do site (ver seção 1).
+A análise foi realizada no notebook `03_analise_hqs.ipynb`, utilizando os registros da Marvel e da DC para comparar a presença das editoras nos rankings mensais, observar sua evolução ao longo dos anos e identificar as franquias com maior frequência.
 
-## 6. Como reproduzir
+### 5.1. Metodologia
+
+Foram realizadas as seguintes análises:
+
+- Contagem total de registros por editora.
+- Contagem anual de registros por editora.
+- Cálculo da posição média das HQs nos rankings, de forma geral e por ano.
+- Variação anual da quantidade de registros.
+- Identificação dos anos de maior crescimento e queda.
+- Classificação dos títulos em franquias por meio de palavras-chave.
+- Identificação das dez franquias com maior quantidade de registros de cada editora.
+
+A quantidade de registros permite avaliar a frequência com que cada editora aparece nos rankings. A posição média complementa essa análise, indicando a colocação que suas HQs costumam alcançar. Quanto menor o valor da posição média, melhor a colocação.
+
+Para a classificação das franquias, foram utilizadas expressões regulares aplicadas aos títulos das HQs. Cada título foi associado à primeira franquia correspondente encontrada no dicionário de palavras-chave.
+
+As bibliotecas utilizadas foram:
+
+- **Pandas:** manipulação, agrupamento e análise dos dados.
+- **Seaborn:** construção dos gráficos estatísticos.
+- **Matplotlib:** configuração e apresentação dos gráficos.
+
+### 5.2. Qual editora apresentou maior presença no mercado de HQs?
+
+A DC apresentou a maior quantidade acumulada de registros durante o período analisado, totalizando **23.398 registros**, enquanto a Marvel apresentou **22.443**.
+
+Portanto, considerando a quantidade de registros nos rankings mensais, a DC apresentou maior presença acumulada no mercado de HQs entre 1997 e 2019.
+
+Entretanto, a quantidade de registros não representa, isoladamente, o desempenho comercial das editoras. Para complementar essa comparação, também foi analisada a posição média das HQs nos rankings.
+
+#### Comparação da posição média
+
+A posição média permite observar qual editora costuma alcançar melhores colocações nos rankings. Como o ranking considera todas as editoras, uma posição média menor representa um posicionamento relativamente melhor.
+
+Essa métrica complementa a quantidade de registros: uma editora pode aparecer mais vezes nos rankings, enquanto a outra pode apresentar melhores posições médias.
+
+A comparação deve considerar também que o tamanho dos rankings varia ao longo dos anos, o que exige cautela na interpretação das posições médias.
+
+### 5.3. Em quais anos ocorreram os maiores crescimentos e quedas?
+
+A variação anual foi calculada pela diferença entre a quantidade de registros de um ano e a quantidade do ano anterior.
+
+Os resultados foram:
+
+| Editora | Maior crescimento | Maior queda |
+|---|---:|---:|
+| Marvel | 2019: +374 | 2012: -226 |
+| DC | 2003: +187 | 2001: -183 |
+
+A Marvel apresentou seu maior crescimento em **2019**, com 374 registros a mais que em 2018. Sua maior queda ocorreu em **2012**, quando apresentou 226 registros a menos que em 2011.
+
+A DC apresentou seu maior crescimento em **2003**, com 187 registros a mais que no ano anterior. Sua maior queda ocorreu em **2001**, com redução de 183 registros em relação a 2000.
+
+Essas variações mostram que a presença das editoras nos rankings não se manteve constante durante todo o período, apresentando oscilações em diferentes anos.
+
+### 5.4. Quais são as maiores franquias de cada editora?
+
+Para identificar as franquias de maior presença, os títulos foram classificados por meio de palavras-chave e agrupados de acordo com a editora.
+
+Foram selecionadas as dez franquias com maior quantidade de registros de cada empresa, desconsiderando os títulos que não puderam ser classificados.
+
+Na Marvel, destacam-se franquias como **X-Men, Spider-Man e Wolverine**.
+
+Na DC, destacam-se principalmente **Batman e Superman**, além de outras franquias importantes da editora.
+
+A classificação permite observar quais personagens e universos concentram maior frequência nos rankings mensais durante o período analisado.
+
+## 6. Principais conclusões
+
+A análise dos rankings mensais de HQs entre 1997 e 2019 mostrou que:
+
+- A DC apresentou maior quantidade acumulada de registros, com 23.398, contra 22.443 da Marvel.
+- A posição média complementa a comparação de presença, pois permite avaliar as colocações alcançadas pelas HQs de cada editora.
+- A Marvel apresentou seu maior crescimento em 2019, enquanto a DC teve seu maior crescimento em 2003.
+- As maiores quedas também ocorreram em anos diferentes: 2012 para a Marvel e 2001 para a DC.
+- Entre as franquias classificadas, X-Men, Spider-Man e Wolverine se destacam na Marvel, enquanto Batman e Superman estão entre as principais franquias da DC.
+
+Assim, considerando a quantidade de registros, a DC apresentou maior presença acumulada nos rankings de HQs. A análise da posição média e das principais franquias acrescenta outras perspectivas à comparação, permitindo observar não apenas a frequência de aparição, mas também o posicionamento e a concentração dos registros.
+
+Esses resultados correspondem exclusivamente ao mercado de HQs. A conclusão sobre qual editora apresenta maior presença no mercado como um todo depende da integração com as análises de filmes e jogos.
+
+
+## 7. Limitações
+
+A análise apresenta algumas limitações relacionadas à origem dos dados e aos métodos utilizados.
+
+1. **Cobertura do mercado:** os dados do ComicChron representam o mercado direto, ou seja, vendas para lojas especializadas em quadrinhos. Ficam de fora vendas em bancas, livrarias e formatos digitais.
+
+2. **Quantidade de registros:** a frequência de aparição nos rankings não representa necessariamente o número total de lançamentos publicados, a quantidade de exemplares vendidos ou a receita obtida por cada editora. Uma mesma HQ pode aparecer em diferentes rankings mensais.
+
+3. **Tamanho dos rankings:** a quantidade de posições disponíveis varia entre os meses. Por isso, a comparação das posições médias ao longo dos anos exige cautela, pois a extensão do ranking pode influenciar os resultados.
+
+4. **Ausência de dados de vendas efetivas:** a base não disponibiliza a quantidade exata de cópias vendidas por título. Dessa forma, não é possível calcular o volume total de vendas nem determinar qual editora obteve maior faturamento.
+
+5. **Classificação das franquias:** o agrupamento foi realizado automaticamente por meio de palavras-chave presentes nos títulos. Como essa classificação depende dos padrões definidos manualmente, alguns títulos podem ter sido associados incorretamente ou não identificados.
+
+6. **Registros não classificados:** aproximadamente 15.000 registros permaneceram na categoria "Não classificada". Isso significa que uma parcela considerável da base não foi associada a nenhuma das franquias definidas. Consequentemente, a análise das maiores franquias representa apenas os registros que puderam ser classificados, não abrangendo toda a presença das editoras.
+
+7. **Classificação exclusiva:** cada título foi associado à primeira correspondência encontrada no dicionário de franquias. Assim, títulos que poderiam estar relacionados a mais de uma franquia foram atribuídos a apenas uma categoria.
+
+8. **Período analisado:** os dados abrangem somente 1997 a 2019, devido às mudanças no formato das publicações do site ComicChron.
+
+Portanto, os resultados permitem comparar a frequência de aparição e o posicionamento das HQs nos rankings, além de identificar tendências entre as franquias classificadas. Entretanto, não permitem determinar diretamente o desempenho econômico total de cada editora.
+
+## 8. Como reproduzir
 
 1. Na raiz do repositório, instale as dependências: `pip install -r requirements.txt`
-2. Rode os notebooks de dentro da pasta `notebooks/`, em ordem: `01_coleta_hqs.ipynb` e depois `02_limpeza_hqs.ipynb`.
+2. Rode os notebooks de dentro da pasta `notebooks/`, em ordem: 
+    - `01_coleta_hqs.ipynb`, 
+    - `02_limpeza_hqs.ipynb`, 
+    - `03_coleta_hqs`.
 
-> O `01_coleta_hqs.ipynb` faz 276 requisições (cerca de 5 minutos) e **sobrescreve** o arquivo bruto. Para reproduzir exatamente esta base, rode só o `02_limpeza_hqs.ipynb`.
+> O `01_coleta_hqs.ipynb` faz 276 requisições (cerca de 5 minutos) e **sobrescreve** o arquivo bruto. Para reproduzir exatamente a base já utilizada, rode somente o `03_analise_hqs.ipynb`, desde que o arquivo processado já esteja disponível.
+
+## 9. Arquivos da análise
+
+- **Coleta:** `01_coleta_hqs.ipynb`
+- **Limpeza:** `02_limpeza_hqs.ipynb`
+- **Análise:** `03_analise_hqs.ipynb`
+- **Base bruta:** `data/raw/total_comics_1997_2019.csv`
+- **Base processada:** `data/processed/marvel_dc_1997_2019.csv`
+- **Funções auxiliares de coleta:** `src/coletaComics.py`
+- **Gráficos:** disponíveis no notebook de análise.
