@@ -114,8 +114,43 @@ Cada linha corresponde a **um jogo da lista-mestra** (`jogos_dc_marvel.csv`), pa
 
 ## 6. Como reproduzir
 
+### Coleta da Wikipedia:
+
 1. Na raiz do repositório, instale as dependências: `pip install -r requirements.txt`
 2. No `01_coleta_jogos.ipynb`, coloque o seu e-mail no campo indicado. Ele vai no cabeçalho `User-Agent`, como a Wikipedia pede para coletas automatizadas.
 3. Rode os notebooks de dentro da pasta `notebooks/`, em ordem: `01_coleta_jogos.ipynb` e depois `02_limpeza_jogos.ipynb`.
 
 > Rodar o `01_coleta_jogos.ipynb` de novo baixa a versão **atual** da Wikipedia e sobrescreve os dados brutos. Para reproduzir exatamente esta base, rode só o `02_limpeza_jogos.ipynb`.
+
+### Coleta do IGDB:
+
+A coleta foi feita pela API da [IGDB](https://www.igdb.com), utilizando autenticação da Twitch. O processo procura individualmente cada jogo da lista já tratada da Wikipedia e tenta encontrar seu registro correspondente na IGDB.
+
+1. Na raiz do repositório, instale as dependências: `pip install -r requirements.txt`.
+2. Crie uma aplicação no [Twitch Developer Console](https://dev.twitch.tv/console) para obter o `Client ID` e o `Client Secret`. É necessário ter uma conta Twitch e habilitar a autenticação de dois fatores (2FA).
+3. Na raiz do repositório, crie um arquivo chamado `secret_key.env` com as credenciais obtidas:
+
+   ```env
+   TWITCH_CLIENT_ID=seu_client_id
+   TWITCH_CLIENT_SECRET=seu_client_secret
+   ```
+
+   **Não compartilhe esse arquivo nem envie suas credenciais ao GitHub.** Ele é utilizado pela biblioteca `python-dotenv` para carregar as chaves sem deixá-las diretamente no código.
+
+4. Abra o Jupyter e execute os notebooks de dentro da pasta `notebooks/`. A coleta da IGDB depende da lista já limpa pela etapa anterior, portanto, execute primeiro `01_coleta_jogos.ipynb` e `02_limpeza_jogos.ipynb`, caso ainda não tenha gerado `data/processed/jogos_dc_marvel.csv`.
+5. Execute `01_coleta_jogos_igdb.ipynb`. O notebook importa as funções de `src/igdb_funcoes.py`, autentica na Twitch, obtém um token de acesso e pesquisa cada jogo da lista-mestra na API da IGDB.
+6. Os resultados são avaliados por um sistema de pontuação que considera a semelhança entre os títulos, a proximidade entre os anos de lançamento e a correspondência das empresas publicadoras. São aceitos apenas registros classificados pela IGDB como jogo principal, remake ou remaster. A coleta também inclui uma pausa entre as requisições para evitar consultas consecutivas excessivas.
+
+Ao final, são gerados três arquivos:
+
+| Arquivo | Pasta | Conteúdo |
+|---|---|---|
+| `coleta_total_jogos_igdb.csv` | `data/raw` | Todos os jogos pesquisados, independentemente do resultado do pareamento |
+| `jogos_a_revisar.csv` | `data/raw` | Jogos com correspondência incerta ou não encontrados. Inclui candidatos alternativos para auxiliar na revisão manual |
+| `coleta_jogos_igdb.csv` | `data/processed` | Apenas os jogos aprovados automaticamente, utilizados nas análises |
+
+> **Importante:** executar novamente `01_coleta_jogos_igdb.ipynb` realiza novas consultas à API e sobrescreve os três arquivos gerados. Os resultados podem variar conforme as informações disponíveis na IGDB e a lista de jogos utilizada. Para reproduzir exatamente a base já presente no repositório, não execute novamente a coleta; utilize diretamente `data/processed/coleta_jogos_igdb.csv`.
+
+### Testes e análise do pareamento:
+
+O notebook `02_limpeza_jogos_igdb.ipynb` é utilizado para testar as funções de busca, verificar os resultados encontrados e analisar os jogos que receberam pontuação baixa. Ele **não realiza a limpeza definitiva nem grava arquivos CSV**. A coleta definitiva e a separação dos resultados são realizadas em `01_coleta_jogos_igdb.ipynb`.
