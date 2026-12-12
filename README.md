@@ -8,7 +8,7 @@ Projeto da disciplina **Introdução à Ciência de Dados**, UFPB, turma 2026.2.
 
 Para responder, o grupo coletou e preparou três bases de dados, uma para cada mídia. A entrega final é uma Análise Exploratória de Dados (EDA), apresentada em sala. Este repositório documenta o **processo**: de onde vieram os dados, como foram coletados e limpos, e como reproduzir tudo.
 
-📊 **Relatório final:** [`notebooks/04_relatorio_final.ipynb`](notebooks/04_relatorio_final.ipynb) reúne as análises das três mídias, organizadas por pergunta, e a conclusão do projeto.
+📊 **Relatório final:** [`notebooks/04_relatorio_final.ipynb`](notebooks/04_relatorio_final.ipynb) reúne todo o processo, da coleta e limpeza dos dados às análises das três mídias, organizadas por pergunta, e a conclusão do projeto.
 
 ## Integrantes
 
@@ -94,18 +94,22 @@ dc-vs-marvel/
    ```bash
    pip install -r requirements.txt
    ```
-2. **Só para as coletas por API:** crie um arquivo `.env` na raiz do repositório com as suas chaves. O `.env` não vai para o GitHub.
-   ```
-   OMDB_KEY=sua_chave                 # filmes: gratuita em omdbapi.com/apikey.aspx
-   TWITCH_CLIENT_ID=seu_client_id     # jogos (IGDB): crie um app em dev.twitch.tv/console
-   TWITCH_CLIENT_SECRET=seu_secret
-   ```
+2. **Só para as coletas por API:** crie, na raiz do repositório, os arquivos com as suas chaves. Eles não vão para o GitHub.
+   - `.env`, para os filmes (chave gratuita em omdbapi.com/apikey.aspx):
+     ```
+     OMDB_KEY=sua_chave
+     ```
+   - `secret_key.env`, para os jogos (IGDB; crie um app em dev.twitch.tv/console):
+     ```
+     TWITCH_CLIENT_ID=seu_client_id
+     TWITCH_CLIENT_SECRET=seu_secret
+     ```
 3. Abra o Jupyter e rode os notebooks **de dentro da pasta `notebooks/`**. Todos os caminhos são relativos a ela (`../data/...`).
 4. Ordem dos notebooks:
    - **HQs:** `01_coleta_hqs` → `02_limpeza_hqs` → `03_analise_hqs`
    - **Jogos:** `01_coleta_jogos` → `02_limpeza_jogos` → `01_coleta_jogos_igdb` → `03_analise_jogos`. A coleta da IGDB usa a lista limpa da Wikipedia, por isso vem depois da limpeza.
    - **Filmes:** `01_coleta_filmes` → `02_limpeza_filmes` → `03_analise_filmes`
-   - **Relatório final:** `04_relatorio_final`, depois das três bases prontas. Ele lê só os arquivos de `data/processed/`.
+   - **Relatório final:** `04_relatorio_final` roda sozinho. Ele traz o código de coleta e limpeza das três bases (seção 2) e confere que o resultado é igual aos arquivos de `data/processed/`. A coleta fica desligada por padrão (`REFAZER_COLETA = False`), então ele usa os dados brutos salvos e não precisa de chaves.
 
 > ⚠️ **Os notebooks `01_coleta_*` baixam os dados de novo da internet e sobrescrevem os arquivos que geram.** Como os sites mudam, os números podem sair diferentes dos deste repositório. Para reproduzir exatamente as bases e análises daqui, rode **só os notebooks `02_limpeza_*`, `03_analise_*` e `04_relatorio_final`**.
 
