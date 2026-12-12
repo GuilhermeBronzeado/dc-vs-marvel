@@ -179,7 +179,7 @@ def coletar_registros(df_jogos, headers, pausa=0.5):
     for _, linha in df_jogos.iterrows():
         titulo = linha["titulo"]
         ano = linha["ano_lancamento"]
-        publicadoras = linha["publicadora(s)"]
+        publicadoras = linha["publicadoras"]
 
         try:
             candidatos = buscar_candidatos(titulo, ano, headers)
